@@ -16,6 +16,7 @@ ConnectX-5 (mlx5). 패치 대부분이 이 조합 고유의 문제를 다룬다.
 | `0005-mlx5-skip-shutdown-...` | mlx5 shutdown 스킵 — CX5 FW 가 SR-IOV VF 있을 때 poweroff hang | 자체 저작, not upstreamable (workaround) |
 | `0006-PCI-add-pcie_acs_override-boot-parameter` | PLX ACS 우회로 GPU P2P 허용 | 자체 저작. 메인테이너가 오랫동안 거부해온 계열 — **영구 out-of-tree** |
 | `0007-PCI-p2pdma-add-Broadwell-EP-to-whitelist` | Broadwell-EP 를 p2pdma whitelist 에 추가 | 자체 저작, 미제출 |
+| `0009-RDMA-core-fix-stale-roce-gids-at-registration` | RDMA 장치 등록 도중 붙은 IP 의 RoCE GID 가 누락되는 경합 수정 (Jiri Pirko, `9af0feae8016`) | mainline + 6.19.6·6.18.y·6.12.y 백포트됨. 그 이후 베이스에서는 제거 |
 | `0017`, `0018`, `0019` | siderolabs/pkgs release-1.14 의 x86 패치(EFI Secure Boot lockdown, efistub Apple properties 크기, ACPI fixed event) | upstream pkgs 그대로. macb·libceph 패치(ARM·ceph 전용, 일부 6.19 미적용)는 뺐다 |
 
 이 브랜치에는 `0008-drm-amdgpu-gmc12-widen-DMA-mask-44-to-48-bit`(gfx1201 DMA mask 44→48bit)가 없다.
