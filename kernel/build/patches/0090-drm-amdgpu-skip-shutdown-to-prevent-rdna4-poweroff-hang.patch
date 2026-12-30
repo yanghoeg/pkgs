@@ -1,0 +1,28 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: YANG JOO WOONG <yjw.cpa@gmail.com>
+Date: Wed, 30 Dec 2026 16:45:00 +0900
+Subject: [PATCH] drm/amdgpu: skip PCI shutdown to prevent RDNA4 poweroff hang
+
+amdgpu_pci_shutdown() calls amdgpu_device_ip_suspend() which waits for
+GPU firmware responses that never arrive on RDNA4 (gfx1201) during
+system poweroff, causing an indefinite hang in device_shutdown().
+
+Rebased onto Linux 7.3.10 (pkgs release-1.15).
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index 111111111111..222222222222 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -2577,6 +2577,9 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ 	struct drm_device *dev = pci_get_drvdata(pdev);
+ 	struct amdgpu_device *adev = drm_to_adev(dev);
+ 
++	/* RDNA4 (gfx1201) firmware hangs during poweroff — skip entirely */
++	return;
++
+ 	if (amdgpu_ras_intr_triggered())
+ 		return;
+ 
